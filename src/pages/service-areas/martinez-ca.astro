@@ -1,69 +1,95 @@
 ---
 import LocationPage from '../../components/LocationPage.astro';
+import { faqInsured, faqScope } from '../../data/site';
 
 const page = {
   city: 'Martinez',
   metaTitle: 'House Cleaning in Martinez, CA | Sparkclean',
   metaDescription:
-    'Request residential cleaning in Martinez, CA from Sparkclean. Recurring upkeep, detailed deep cleaning, moving cleaning, and cleaning after remodeling.',
+    'House cleaning in Martinez, CA for older downtown homes, hillside houses, and the Alhambra Valley. Deep, recurring, and post-remodel cleaning. Request a quote.',
   heroTitle: 'House Cleaning in Martinez, CA',
   heroLead:
-    'Keep up with regular housework, book a deep clean, or get help preparing your home for a move. We also clean after completed residential remodeling projects in Martinez.',
-  introEyebrow: 'From maintenance to a fresh start',
-  introTitle: 'One-Time and Recurring Home Cleaning',
+    'From older homes near downtown and the waterfront to hillside houses in Virginia Hills and the Alhambra Valley, we clean homes across Martinez on a regular schedule or one time.',
+  heroNote: 'Serving all of Martinez',
+  heroPhoto: 'window-track-steam-cleaning' as const,
+  introTitle: 'Cleaning for Martinez Homes of Every Age',
   introParagraphs: [
-    'An occupied home, an empty property, and a recently remodeled room each need a different approach. Tell us about your property and what you want the visit to accomplish.',
-    'We’ll help you choose the service and agree on the rooms, surfaces, and detailed tasks before your appointment.',
+    'Martinez has some of the oldest homes in Contra Costa County, along with newer neighborhoods in the hills. An older home with detailed woodwork needs a different plan than a newer one, so we ask about your home before we quote it.',
+    'Tell us whether the home is lived in, empty, or just remodeled, and what matters most to you.',
   ],
-  focusTitle: 'Cleaning Services in Martinez',
-  focusDescription:
-    'Find the service that fits your home, from routine maintenance to a one-time clean.',
-  focusItems: [
+  localTitle: 'Homes We Clean in Martinez',
+  localParagraphs: [
+    'Martinez is the county seat, and the streets around its historic downtown have homes that go back a century or more. Farther out, Virginia Hills, Muir Oaks, and the Alhambra Valley have larger homes, many on hillsides with lots of windows and stairs.',
+    'Older homes have more trim, molding, built-in shelves, and original windows, and all of it holds dust. Hillside homes have more stairs and more glass. We plan time for those details instead of rushing them.',
+  ],
+  neighborhoods: [
+    'Historic downtown',
+    'Near the waterfront',
+    'Alhambra Valley',
+    'Virginia Hills',
+    'Muir Oaks',
+    'Hidden Valley',
+    'Near the John Muir historic site',
+  ],
+  jobsTitle: 'Example Jobs in Martinez',
+  jobs: [
     {
-      title: 'Recurring Cleaning',
-      copy: 'Recurring service supports kitchens, bathrooms, floors, bedrooms, and living areas that need consistent attention.',
+      service: 'deep' as const,
+      title: 'Deep clean of an older home near downtown',
+      home: 'A two-story home near downtown Martinez with original wood trim, built-in shelves, and older windows.',
+      need: 'Years of dust cleared from trim, baseboards, window sills, and built-ins, along with a full kitchen and bathroom clean.',
+      visit: 'A detail-focused visit with time set aside for woodwork and the hard-to-reach spots that regular cleaning skips.',
     },
     {
-      title: 'Deep Cleaning',
-      copy: 'Deep cleaning addresses buildup and detailed surfaces when everyday upkeep is no longer enough.',
+      service: 'post-construction' as const,
+      title: 'Final clean after a bathroom remodel',
+      home: 'A hillside home in Virginia Hills with a newly remodeled primary bathroom.',
+      need: 'Construction dust cleared from the new bathroom and from the hallway and bedroom next to it.',
+      visit: 'Once the contractor has hauled out tools and debris, we clean the new fixtures, tile, cabinets, and floors, plus the rooms the dust traveled into.',
     },
     {
-      title: 'Moving & Post-Remodel Cleaning',
-      copy: 'Move-in, move-out, and post-remodel cleaning help prepare a home for its next use or next resident.',
+      service: 'recurring' as const,
+      title: 'Every-four-weeks upkeep for a larger home',
+      home: 'A larger Alhambra Valley home whose owners handle the day-to-day tidying themselves.',
+      need: 'A thorough monthly clean of the kitchen, bathrooms, floors, and stairs.',
+      visit: 'A visit every four weeks, with time planned for the stairs and the extra square footage.',
     },
   ],
   routineTitle: 'How to Book Your Martinez Cleaning',
   routineCopy:
-    'Share your home size, its current condition, and preferred timing. We’ll confirm availability and what your cleaning would include.',
+    'Share your home’s size and age, its current condition, and your preferred timing. We’ll confirm availability and what the cleaning includes.',
   routineItems: [
-    'Describe whether the home is occupied, empty, or recently remodeled.',
-    'Identify the rooms and detailed requests that matter most.',
-    'Confirm the appointment scope and timing directly with Sparkclean.',
+    'Tell us whether the home is near downtown, up in the hills, or out in the Alhambra Valley.',
+    'Describe whether it’s lived in, empty, or just remodeled, and anything that needs special care.',
+    'Pick a one-time clean or a recurring schedule, and we’ll confirm the date.',
   ],
+  routinePhoto: 'shower-surround-scrubbing' as const,
   faqTitle: 'Martinez Cleaning FAQs',
   faqs: [
     {
-      question: 'Does Sparkclean provide one-time cleaning in Martinez?',
+      question: 'Do you clean older and historic homes in Martinez?',
       answer:
-        'Yes. Deep cleaning, moving cleaning, and post-construction cleaning are designed for one-time needs. Recurring service can also be discussed for ongoing upkeep.',
+        'Yes. When you request a quote, tell us about woodwork, built-ins, or surfaces that need special care, and we’ll plan time for them.',
     },
     {
-      question: 'Can a move-out cleaning be scheduled after belongings are removed?',
+      question: 'Do you serve the Alhambra Valley and the hills?',
       answer:
-        'That is generally the best time because empty rooms allow clearer access to floors and surfaces. Share your moving date as early as possible when requesting availability.',
+        'Yes. We clean all over Martinez, including Virginia Hills, Muir Oaks, Hidden Valley, and the Alhambra Valley. Include your address area when you ask for a quote.',
     },
     {
-      question: 'Can I request cleaning after a kitchen or bathroom remodel?',
+      question: 'How often is your team in Martinez?',
       answer:
-        'Yes. Sparkclean provides residential post-construction cleaning after remodeling. Active work should be complete and large debris, tools, and materials should be removed before the appointment.',
+        'We clean in Martinez at least every two weeks. Recurring visits can be weekly, every two weeks, or every four weeks.',
     },
     {
-      question: 'What information helps with an accurate quote?',
+      question: 'When should I book a post-construction clean?',
       answer:
-        'Include your Martinez location, approximate home size, service type, property condition, timing, and whether you need detailed items such as appliance or cabinet interiors.',
+        'After the remodel is finished and the contractor has removed tools, materials, and large debris. That way the cleaning is the last step before you start using the space again.',
     },
+    faqInsured,
+    faqScope,
   ],
-  nearby: ['Concord', 'Pleasant Hill', 'Walnut Creek', 'Orinda'],
+  nearby: ['Concord', 'Pleasant Hill', 'Walnut Creek', 'Lafayette'],
 };
 ---
 

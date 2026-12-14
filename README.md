@@ -47,7 +47,7 @@ Wrangler will ask you to sign in to Cloudflare the first time.
 
 - Add the confirmed production domain to `astro.config.mjs` as the `site` value.
 - Update `public/robots.txt` with the production sitemap URL.
-- Replace all gradient photo placeholders with optimized Sparkclean images.
+- Job photos are in place (`src/data/photos.ts`, files in `public/images/work/`). Add new ones there; only Sparkclean's own photos, never stock shown as their work.
 - Optionally connect the quote form to a Cloudflare Worker and email delivery service. The current form opens a prefilled email in the visitor's email application.
 - Add Sparkclean's exact Instagram URL to `src/data/site.ts`; the Instagram links stay hidden until it is provided.
 - Confirm service inclusions, service areas, phone number, email, and business hours with the owner.

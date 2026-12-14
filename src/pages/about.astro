@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroGlassActions from '../components/liquid-glass/HeroGlassActions';
 import GlassAction from '../components/liquid-glass/GlassAction';
 import { instagramUrl, foundingYear } from '../data/site';
+import Photo from '../components/Photo.astro';
 
 const principles = [
   {
@@ -49,14 +50,11 @@ const reviews = [
         </div>
       </div>
 
-      <div class="about-visual reveal" aria-label="Sparkclean service values">
+      <div class="about-visual reveal">
+        <Photo name="sofa-vacuuming" eager />
         <div class="value-chip value-chip-one sc-frosted-note">Thorough</div>
         <div class="value-chip value-chip-two sc-frosted-note">Adaptable</div>
         <div class="value-chip value-chip-three sc-frosted-note">Dependable</div>
-        <div class="visual-message">
-          <span>Local residential care</span>
-          <strong>Concord-based service with attention in every room.</strong>
-        </div>
       </div>
     </div>
   </section>
@@ -256,33 +254,8 @@ const reviews = [
   .value-chip-two { top: 42%; right: 28px; }
   .value-chip-three { bottom: 36px; left: 44px; }
 
-  .visual-message {
-    position: absolute;
-    right: 38px;
-    bottom: 90px;
-    display: grid;
-    max-width: 330px;
-    gap: 10px;
-    padding: 26px;
-    border-radius: 22px;
-    background: rgba(20, 70, 120, 0.94);
-    box-shadow: 0 18px 45px rgba(17, 33, 46, 0.18);
-  }
 
-  .visual-message span {
-    color: #9ed3e2;
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
 
-  .visual-message strong {
-    color: white;
-    font-size: 1.4rem;
-    letter-spacing: -0.02em;
-    line-height: 1.25;
-  }
 
   .about-intro,
   .about-owner,
@@ -669,12 +642,6 @@ const reviews = [
       border-radius: 26px;
     }
 
-    .visual-message {
-      right: 20px;
-      bottom: 72px;
-      left: 20px;
-      max-width: none;
-    }
 
     .value-chip-one { top: 20px; left: 20px; }
     .value-chip-two { top: 100px; right: 20px; }

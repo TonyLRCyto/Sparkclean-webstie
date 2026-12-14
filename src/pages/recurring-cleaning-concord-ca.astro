@@ -1,5 +1,6 @@
 ---
 import { areaServedSchema, faqPrice, faqInsured, recurringFrequencies } from '../data/site';
+import Photo from '../components/Photo.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroGlassActions from '../components/liquid-glass/HeroGlassActions';
 import GlassAction from '../components/liquid-glass/GlassAction';
@@ -69,8 +70,9 @@ const serviceSchema = {
       </div>
 
       <div class="service-visual reveal">
-        <!-- Photo slot: replace with an owner-supplied recurring-cleaning photo (add alt text then). -->
-        <div class="photo-placeholder" aria-hidden="true"></div>
+        <div class="photo-placeholder">
+          <Photo name="kitchen-sink-scrubbing" eager />
+        </div>
         <div class="photo-note sc-frosted-note">
           <span>Everyday upkeep</span>
           <strong>A calmer home starts with a reliable routine.</strong>
@@ -182,6 +184,7 @@ const serviceSchema = {
       </div>
 
       <div class="fit-visual reveal">
+        <Photo name="tidy-living-room" sizes="(max-width: 991px) calc(100vw - 32px), 560px" />
         <div class="fit-stat">
           <strong>More consistency.</strong>
           <span>Less time spent catching up.</span>
@@ -283,6 +286,7 @@ const serviceSchema = {
   }
 
   .photo-placeholder {
+    position: relative;
     display: flex;
     min-height: 650px;
     align-items: center;
@@ -547,6 +551,8 @@ const serviceSchema = {
   }
 
   .fit-visual {
+    position: relative;
+    overflow: hidden;
     display: flex;
     min-height: 600px;
     align-items: flex-end;
@@ -556,6 +562,7 @@ const serviceSchema = {
   }
 
   .fit-stat {
+    position: relative;
     display: grid;
     width: 100%;
     gap: 8px;

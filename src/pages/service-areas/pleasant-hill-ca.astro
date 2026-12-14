@@ -1,69 +1,90 @@
 ---
 import LocationPage from '../../components/LocationPage.astro';
+import { faqPets, faqCancel } from '../../data/site';
 
 const page = {
   city: 'Pleasant Hill',
   metaTitle: 'House Cleaning in Pleasant Hill, CA | Sparkclean',
   metaDescription:
-    'Sparkclean provides recurring, deep, move-in, move-out, and post-remodel house cleaning in Pleasant Hill, CA. Request service availability for your home.',
+    'House cleaning in Pleasant Hill, CA, next door to our Concord base. Deep cleans, weekly or biweekly upkeep, and move-in cleaning for homes, condos, and rentals.',
   heroTitle: 'House Cleaning in Pleasant Hill, CA',
   heroLead:
-    'Stay on top of everyday cleaning or book a more detailed one-time visit. We also help Pleasant Hill households with cleaning for moves and after remodeling.',
-  introEyebrow: 'Cleaning that supports everyday life',
-  introTitle: 'Home Cleaning That Fits Your Routine',
+    'Pleasant Hill sits right next to our Concord base. We clean family homes, condos, and rentals all over town, on a regular schedule or one time.',
+  heroNote: 'Next door to our Concord base',
+  heroPhoto: 'walk-in-shower-scrubbing' as const,
+  introTitle: 'House Cleaning Close to Home',
   introParagraphs: [
-    'A busy week leaves little time for kitchens, bathrooms, floors, and the rest of the house. We help keep those everyday spaces clean so you have less catching up to do.',
-    'Tell us about your home, its current condition, and whether you need regular upkeep or a one-time visit. We’ll agree on the priorities before cleaning.',
+    'Because Pleasant Hill borders Concord, getting to you is quick, and that makes regular visits easy to keep on the calendar. A good way to start is with a deep clean, then switch to upkeep every two or four weeks so the house stays that way.',
+    'Tell us your home’s size, its condition, and what you want done, and we’ll quote your home.',
   ],
-  focusTitle: 'Cleaning Services in Pleasant Hill',
-  focusDescription:
-    'Choose ongoing upkeep or a one-time service. Follow the service links below for more details.',
-  focusItems: [
+  localTitle: 'Homes We Clean in Pleasant Hill',
+  localParagraphs: [
+    'Pleasant Hill grew quickly after World War II, and neighborhoods like Gregory Gardens are still full of the single-story homes built then. Around Downtown Pleasant Hill and the BART station there are newer condos and apartments, and the streets near Diablo Valley College have plenty of rentals.',
+    'Mid-century homes often have hardwood, tile, and built-ins that need careful cleaning. Condos near BART usually suit quick, regular visits, and rentals near the college often change hands between semesters, which is when move-out and move-in cleaning come in.',
+  ],
+  neighborhoods: [
+    'Gregory Gardens',
+    'Poets Corner',
+    'Downtown Pleasant Hill',
+    'Near Pleasant Hill BART',
+    'Near Diablo Valley College',
+    'Along Pleasant Hill Road',
+    'Near Paso Nogal Park',
+  ],
+  jobsTitle: 'Example Jobs in Pleasant Hill',
+  jobs: [
     {
-      title: 'Recurring Cleaning',
-      copy: 'Recurring cleaning helps maintain high-use rooms and everyday surfaces on a dependable schedule.',
+      service: 'deep' as const,
+      title: 'A deep clean to reset the whole house',
+      home: 'A Gregory Gardens home where regular cleaning fell behind during a busy few months.',
+      need: 'Every room brought back to a clean starting point: buildup in the kitchen and bathrooms, plus baseboards, doors, and window sills.',
+      visit: 'A longer first visit with extra time on buildup and detail work. After that, upkeep every two or four weeks keeps it there.',
     },
     {
-      title: 'Deep Cleaning',
-      copy: 'Deep cleaning gives more focused attention to buildup, fixtures, edges, and commonly overlooked areas.',
+      service: 'recurring' as const,
+      title: 'Weekly cleaning for a condo near BART',
+      home: 'A one-bedroom condo near Pleasant Hill BART, owned by someone who commutes most days.',
+      need: 'A clean kitchen, bathroom, and floors every week, without having to be home for it.',
+      visit: 'The same day each week. We agree on how we get in when they book, and the cleaning happens while they’re at work.',
     },
     {
-      title: 'Moving & Post-Remodel Cleaning',
-      copy: 'Get an empty home ready for a move or clean up the dust after residential remodeling.',
+      service: 'move' as const,
+      title: 'Move-in clean before the boxes arrive',
+      home: 'A three-bedroom rental near Diablo Valley College, empty between one tenant leaving and the next moving in.',
+      need: 'Kitchen, closets, bathrooms, and floors cleaned before anything is unpacked, with the inside of the cabinets included.',
+      visit: 'An empty-home clean so the new household can put things straight into clean cabinets and closets.',
     },
   ],
   routineTitle: 'How to Book in Pleasant Hill',
   routineCopy:
-    'Start with your address area, home size, and the cleaning you need. We’ll check availability and confirm the details with you.',
+    'Share a few details about your home and when you’d like us there. We’ll confirm the price and the date before the visit.',
   routineItems: [
-    'Share your Pleasant Hill address area and approximate home size.',
-    'Choose recurring, deep, moving, or post-construction cleaning.',
-    'Describe the rooms and surfaces that need the most attention.',
+    'Tell us your street or neighborhood, your home’s size, and whether it’s lived in or empty.',
+    'Choose a one-time deep clean, a moving clean, or regular visits.',
+    'Confirm your date. You don’t need to be home on the day.',
   ],
+  routinePhoto: 'clean-gas-cooktop' as const,
   faqTitle: 'Pleasant Hill Cleaning FAQs',
   faqs: [
     {
-      question: 'What cleaning services are available in Pleasant Hill?',
+      question: 'Can I get weekly house cleaning in Pleasant Hill?',
       answer:
-        'Sparkclean offers recurring cleaning, deep cleaning, move-in and move-out cleaning, and residential post-construction cleaning. Availability and service scope are confirmed for each home.',
+        'Yes. Our team cleans in Pleasant Hill at least every two weeks, and you can book visits weekly, every two weeks, or every four weeks.',
     },
     {
-      question: 'Can I request recurring cleaning for a Pleasant Hill home?',
+      question: 'Should I start with a deep clean?',
       answer:
-        'Yes. Choose weekly, every two weeks, or every four weeks. Share the home size and the main rooms you want maintained, and we’ll confirm availability.',
+        'If your home hasn’t been professionally cleaned in a while, a deep clean first is usually the best start. It takes care of buildup, so regular visits after it can focus on upkeep.',
     },
     {
-      question: 'How do I receive a cleaning quote?',
+      question: 'Can you clean a rental between tenants?',
       answer:
-        'Use the quote request page or call (925) 834-1815. Include your city, approximate home size, preferred service, timing, and any detailed priorities.',
+        'Yes. Move-in and move-out cleaning works for owners, property managers, and tenants. It’s best when the home is empty, and you can ask for cabinet or appliance interiors to be included.',
     },
-    {
-      question: 'Does Sparkclean bring cleaning products?',
-      answer:
-        'Yes. We bring our own cleaning supplies and equipment. If your household has surface, fragrance, or pet sensitivities, let us know when you book.',
-    },
+    faqPets,
+    faqCancel,
   ],
-  nearby: ['Concord', 'Martinez', 'Walnut Creek', 'Lafayette'],
+  nearby: ['Concord', 'Walnut Creek', 'Martinez', 'Lafayette'],
 };
 ---
 

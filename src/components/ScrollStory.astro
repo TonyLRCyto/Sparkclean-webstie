@@ -1,5 +1,6 @@
 ---
 import GlassAction from './liquid-glass/GlassAction';
+import Photo from './Photo.astro';
 
 const services = [
   {
@@ -38,11 +39,10 @@ const services = [
 
     <div class="story-layout">
       <div class="story-visual" aria-hidden="true">
-        <!-- Photo slots: replace each with an owner-supplied photo for that service. -->
-        <div class="story-photo active" data-photo="0"></div>
-        <div class="story-photo" data-photo="1"></div>
-        <div class="story-photo" data-photo="2"></div>
-        <div class="story-photo" data-photo="3"></div>
+        <div class="story-photo active" data-photo="0"><Photo name="tub-surround-scrubbing" decorative sizes="(max-width: 991px) calc(100vw - 32px), 680px" /></div>
+        <div class="story-photo" data-photo="1"><Photo name="oven-glass-before-cleaning" decorative sizes="(max-width: 991px) calc(100vw - 32px), 680px" /></div>
+        <div class="story-photo" data-photo="2"><Photo name="clean-bathtub" decorative sizes="(max-width: 991px) calc(100vw - 32px), 680px" /></div>
+        <div class="story-photo" data-photo="3"><Photo name="bathroom-vent-cleaning" decorative sizes="(max-width: 991px) calc(100vw - 32px), 680px" /></div>
         <p class="story-photo-note" data-story-label>{services[0].label}</p>
       </div>
 

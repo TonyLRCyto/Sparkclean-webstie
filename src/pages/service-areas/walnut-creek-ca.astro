@@ -1,67 +1,94 @@
 ---
 import LocationPage from '../../components/LocationPage.astro';
+import { faqPrice, faqCancel } from '../../data/site';
 
 const page = {
   city: 'Walnut Creek',
   metaTitle: 'House Cleaning in Walnut Creek, CA | Sparkclean',
   metaDescription:
-    'Request residential cleaning in Walnut Creek, CA from Sparkclean. Recurring upkeep, deep cleaning, moving cleaning, and cleaning after home remodeling.',
+    'House cleaning in Walnut Creek, CA for downtown condos, townhomes, and family homes in Northgate and Parkmead. Weekly, deep, and move-out cleaning.',
   heroTitle: 'House Cleaning in Walnut Creek, CA',
   heroLead:
-    'Less housework, more time for the rest of your day. Choose recurring cleaning, a one-time deep clean, moving cleaning, or a final clean after remodeling.',
-  introEyebrow: 'Cleaning that fits the home',
-  introTitle: 'Cleaning Based on What Your Home Needs',
+    'Walnut Creek is just over the line from our Concord base. We clean downtown condos, townhomes, and family homes from Northgate to Saranap, whether you’re home or at work.',
+  heroNote: 'Close to our Concord base',
+  heroPhoto: 'tub-surround-scrubbing' as const,
+  introTitle: 'Cleaning That Fits a Busy Week',
   introParagraphs: [
-    'Home size is only part of the picture. A busy kitchen, a bathroom with buildup, or rooms affected by remodeling may need extra attention.',
-    'We discuss those details with you before the visit, whether you need regular maintenance or a one-time clean before guests, a move, or returning to a remodeled space.',
+    'If your week is full, you don’t need to be home. Our cleaners are background-checked, and we’ll agree on how we get in when you book, so you can come home to a clean place.',
+    'Choose a regular schedule or a one-time clean, and tell us about any building rules, such as parking, elevators, or move-out requirements.',
   ],
-  focusTitle: 'Cleaning Services in Walnut Creek',
-  focusDescription:
-    'Compare everyday upkeep with our one-time services, then explore what each option includes.',
-  focusItems: [
+  localTitle: 'Homes We Clean in Walnut Creek',
+  localParagraphs: [
+    'Downtown Walnut Creek, around Broadway Plaza and the BART station, is full of condos, apartments, and townhomes. Neighborhoods like Northgate, Walnut Heights, and Rancho San Miguel have larger single-family homes, and Parkmead and Saranap mix mid-century houses with newer remodels.',
+    'Condos and townhomes come with building logistics: gate codes, guest parking, elevator rules, and HOA move-out requirements. Larger family homes need more time for bathrooms, floors, and bedrooms. Tell us what your home is like, and we’ll plan the visit around it.',
+  ],
+  neighborhoods: [
+    'Downtown & Broadway Plaza',
+    'Near Walnut Creek BART',
+    'Northgate',
+    'Walnut Heights',
+    'Rancho San Miguel',
+    'Parkmead',
+    'Saranap',
+    'Ygnacio Valley',
+  ],
+  jobsTitle: 'Example Jobs in Walnut Creek',
+  jobs: [
     {
-      title: 'Recurring Cleaning',
-      copy: 'Recurring cleaning helps keep high-use rooms, floors, and everyday surfaces maintained on an agreed schedule.',
+      service: 'recurring' as const,
+      title: 'Weekly cleaning for a downtown condo',
+      home: 'A two-bedroom condo near Broadway Plaza, owned by a professional who works long days.',
+      need: 'A clean kitchen, bathrooms, and floors every week, done while they’re at the office.',
+      visit: 'A set weekly time. Building access and parking are worked out at booking, so every visit runs the same way.',
     },
     {
-      title: 'Deep Cleaning',
-      copy: 'Deep cleaning provides additional attention to buildup, fixtures, edges, and surfaces beyond standard maintenance.',
+      service: 'move' as const,
+      title: 'Move-out clean before a townhome is listed',
+      home: 'A townhome near Walnut Creek BART, emptied after the owners moved out.',
+      need: 'A full clean before listing photos and showings, including inside the kitchen cabinets.',
+      visit: 'An empty-home clean of the kitchen, bathrooms, closets, and floors, timed around the listing date and the HOA’s move-out rules.',
     },
     {
-      title: 'Moving & Post-Remodel Cleaning',
-      copy: 'Moving and post-remodel cleaning help prepare an empty or recently improved home for what comes next.',
+      service: 'deep' as const,
+      title: 'Deep clean before holiday guests',
+      home: 'A four-bedroom family home in Northgate getting ready to host relatives for the holidays.',
+      need: 'The whole house cleaned beyond the usual: kitchen buildup, bathrooms, baseboards, doors, and the guest rooms.',
+      visit: 'A one-time deep clean a few days before guests arrive, with the option to switch to recurring visits afterward.',
     },
   ],
-  routineTitle: 'How to Book in Walnut Creek',
+  routineTitle: 'How to Book Your Walnut Creek Cleaning',
   routineCopy:
-    'Tell us about the property, the cleaning you need, and your preferred timing. We’ll check availability and confirm the tasks with you.',
+    'Share your home size, preferred service, and timing. We’ll confirm availability and agree on the cleaning details.',
   routineItems: [
-    'Share your Walnut Creek address area and approximate home size.',
-    'Describe whether you need ongoing upkeep or a one-time cleaning.',
-    'List any rooms, surfaces, or detailed items that should receive priority.',
+    'Share your neighborhood or building, your home’s size, and the service you want.',
+    'Tell us about gate codes, parking, and any HOA or building rules we should know.',
+    'Pick a date, or a weekly, every-two-weeks, or every-four-weeks schedule.',
   ],
+  routinePhoto: 'clean-kitchen' as const,
   faqTitle: 'Walnut Creek Cleaning FAQs',
   faqs: [
     {
-      question: 'Does Sparkclean provide recurring cleaning in Walnut Creek?',
+      question: 'Can you clean my Walnut Creek condo while I’m at work?',
       answer:
-        'Yes. Choose weekly, every two weeks, or every four weeks. Share your approximate home size and the rooms you want maintained when requesting a quote.',
+        'Yes. You don’t need to be home. Our cleaners are background-checked, and we’ll agree on how we get in, including gate codes or parking, when you book.',
     },
     {
-      question: 'Can I book a one-time deep cleaning?',
+      question: 'Can you work around my HOA’s move-out rules?',
       answer:
-        'Yes. Deep cleaning is available for homes that need more detailed attention than regular maintenance. The current condition and requested details help determine the scope.',
+        'Tell us your building’s rules when you book, such as elevator reservations, parking, or move-out hours, and we’ll schedule the clean around them.',
     },
     {
-      question: 'Is move-in or move-out cleaning available?',
+      question: 'How often can you clean in Walnut Creek?',
       answer:
-        'Yes. Sparkclean provides moving cleaning for empty or nearly empty homes. Include your moving timeline when requesting availability.',
+        'Weekly, every two weeks, or every four weeks. Our team cleans in Walnut Creek at least every two weeks.',
     },
     {
-      question: 'How can I get a quote for a Walnut Creek home?',
+      question: 'Can I book a deep clean before guests or an event?',
       answer:
-        'Use the quote request page or call (925) 834-1815. Include the city, home size, service type, preferred timing, and your most important cleaning priorities.',
+        'Yes. Book a one-time deep clean a few days ahead. If you’d like to keep it up, you can switch to recurring visits afterward.',
     },
+    faqPrice,
+    faqCancel,
   ],
   nearby: ['Concord', 'Pleasant Hill', 'Lafayette', 'Moraga'],
 };
