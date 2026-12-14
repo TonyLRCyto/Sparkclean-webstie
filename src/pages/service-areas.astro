@@ -1,27 +1,28 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GlassAction from '../components/liquid-glass/GlassAction';
+import Photo from '../components/Photo.astro';
 
 const areas = [
   {
     name: 'Concord',
-    description: 'Sparkclean’s home base and primary service area.',
+    description: 'Our home base since 2021. Ranch homes, newer subdivisions, apartments, and condos from Clayton Valley to Sun Terrace.',
     href: '/service-areas/concord-ca/',
     featured: true,
   },
   {
     name: 'Pleasant Hill',
-    description: 'Recurring, deep, moving, and post-remodel cleaning.',
+    description: 'Right next door. Mid-century homes in Gregory Gardens, condos near BART, and rentals near Diablo Valley College.',
     href: '/service-areas/pleasant-hill-ca/',
   },
   {
     name: 'Martinez',
-    description: 'Residential cleaning for everyday care and home transitions.',
+    description: 'Older homes near historic downtown, plus hillside houses in Virginia Hills, Muir Oaks, and the Alhambra Valley.',
     href: '/service-areas/martinez-ca/',
   },
   {
     name: 'Walnut Creek',
-    description: 'Residential service availability confirmed by address.',
+    description: 'Downtown condos and townhomes near BART, and family homes in Northgate, Parkmead, and Saranap.',
     href: '/service-areas/walnut-creek-ca/',
   },
   {
@@ -75,7 +76,7 @@ const areas = [
         <div>
           <h2 class="section-title">Find Your Community</h2>
         </div>
-        <p>Explore our main service areas below. For other listed cities, select your area to contact us about availability.</p>
+        <p>Concord, Pleasant Hill, Martinez, and Walnut Creek each have their own page with local details. For the other cities, select yours to ask about availability.</p>
       </div>
 
       <div class="area-grid">
@@ -93,6 +94,7 @@ const areas = [
   <section class="availability">
     <div class="shell availability-grid">
       <div class="availability-visual reveal">
+        <Photo name="window-steam-cleaning-bathtub" sizes="(max-width: 991px) calc(100vw - 32px), 500px" />
         <div>
           <span>Local availability</span>
           <strong>Let’s check availability for your home.</strong>
@@ -236,6 +238,8 @@ const areas = [
   }
 
   .availability-visual {
+    position: relative;
+    overflow: hidden;
     display: flex;
     min-height: 590px;
     align-items: flex-end;
@@ -245,6 +249,7 @@ const areas = [
   }
 
   .availability-visual > div {
+    position: relative;
     display: grid;
     width: 100%;
     gap: 9px;

@@ -2,11 +2,28 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroGlassActions from './liquid-glass/HeroGlassActions';
 import GlassAction from './liquid-glass/GlassAction';
-import { recurringFrequencies } from '../data/site';
+import Photo from './Photo.astro';
+import { recurringFrequencies, serviceAreas } from '../data/site';
+import type { PhotoKey } from '../data/photos';
 
-interface FocusItem {
+// The four service pages each city page can point to.
+const services = {
+  recurring: { label: 'Recurring Cleaning', href: '/recurring-cleaning-concord-ca/' },
+  deep: { label: 'Deep Cleaning', href: '/deep-cleaning-concord-ca/' },
+  move: { label: 'Move-In & Move-Out Cleaning', href: '/move-in-move-out-cleaning-concord-ca/' },
+  'post-construction': { label: 'Post-Construction Cleaning', href: '/post-construction-cleaning-concord-ca/' },
+} as const;
+
+type ServiceKey = keyof typeof services;
+
+// An example of the kind of job we do in this city. Not a specific customer:
+// no names, no quotes, no results. Swap in real (anonymous) details as they come in.
+interface ExampleJob {
+  service: ServiceKey;
   title: string;
-  copy: string;
+  home: string;
+  need: string;
+  visit: string;
 }
 
 interface Faq {
@@ -20,15 +37,19 @@ interface PageData {
   metaDescription: string;
   heroTitle: string;
   heroLead: string;
-  introEyebrow: string;
+  heroNote: string;
+  heroPhoto?: PhotoKey;
   introTitle: string;
   introParagraphs: string[];
-  focusTitle: string;
-  focusDescription: string;
-  focusItems: FocusItem[];
+  localTitle: string;
+  localParagraphs: string[];
+  neighborhoods: string[];
+  jobsTitle: string;
+  jobs: ExampleJob[];
   routineTitle: string;
   routineCopy: string;
   routineItems: string[];
+  routinePhoto?: PhotoKey;
   faqTitle: string;
   faqs: Faq[];
   nearby: string[];
@@ -40,27 +61,71 @@ interface Props {
 
 const { page } = Astro.props;
 
+// Absolute URLs for structured data. The workers.dev preview stands in until the domain is set.
+const origin = Astro.site ?? new URL('https://sparkclean-website.gabe-tony-lr.workers.dev');
+const pageUrl = new URL(Astro.url.pathname, origin).href;
+
+// Nearby cities link to their own page when one exists; the rest link to the contact form.
+const nearby = page.nearby.map((name) => {
+  const area = serviceAreas.find((item) => item.name === name);
+  const hasPage = Boolean(area && area.href !== '/service-areas/');
+  return { name, href: hasPage ? area!.href : undefined };
+});
+
+const jobServices = [...new Set(page.jobs.map((job) => job.service))];
+
 const localSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: `House Cleaning in ${page.city}, CA`,
   description: page.metaDescription,
   serviceType: 'Residential cleaning',
+  url: pageUrl,
   provider: {
     '@type': 'LocalBusiness',
+    ...(Astro.site ? { '@id': new URL('/#business', Astro.site).href } : {}),
     name: 'Sparkclean Cleaning Services',
     telephone: '+1-925-834-1815',
   },
-  areaServed: `${page.city}, CA`,
+  areaServed: {
+    '@type': 'City',
+    name: `${page.city}, CA`,
+  },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: `Cleaning services in ${page.city}`,
+    itemListElement: Object.values(services).map((service) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: service.label },
+    })),
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', origin).href },
+    { '@type': 'ListItem', position: 2, name: 'Service Areas', item: new URL('/service-areas/', origin).href },
+    { '@type': 'ListItem', position: 3, name: page.city, item: pageUrl },
+  ],
 };
 ---
 
 <BaseLayout title={page.metaTitle} description={page.metaDescription}>
   <script type="application/ld+json" set:html={JSON.stringify(localSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 
   <section class="location-hero">
     <div class="shell location-hero-grid">
       <div class="reveal">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li><a href="/service-areas/">Service Areas</a></li>
+            <li aria-current="page">{page.city}</li>
+          </ol>
+        </nav>
         <h1 class="display-title">{page.heroTitle}</h1>
         <p class="lead">{page.heroLead}</p>
         <div class="hero-actions">
@@ -68,10 +133,14 @@ const localSchema = {
         </div>
       </div>
 
-      <!-- Photo/video slot: add one of Adan's videos or photos from this city here. -->
-      <div class="location-visual reveal">
-        <span>{page.city}</span>
-        <div class="location-note sc-frosted-note">Concord-based East Bay service</div>
+      <!-- Photo slot: set heroPhoto in the city page (a key from src/data/photos.ts). -->
+      <div class:list={['location-visual', 'reveal', { 'has-photo': page.heroPhoto }]}>
+        {page.heroPhoto ? (
+          <Photo name={page.heroPhoto} eager sizes="(max-width: 991px) calc(100vw - 32px), 660px" />
+        ) : (
+          <span>{page.city}</span>
+        )}
+        <div class="location-note sc-frosted-note">{page.heroNote}</div>
       </div>
     </div>
   </section>
@@ -93,37 +162,75 @@ const localSchema = {
     </div>
   </section>
 
+  <section class="location-local">
+    <div class="shell local-grid">
+      <div class="local-copy reveal">
+        <h2 class="section-title">{page.localTitle}</h2>
+        {page.localParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+
+      <aside class="coverage-card reveal" aria-labelledby="areas-covered">
+        <h3 id="areas-covered">Areas we cover in {page.city}</h3>
+        <ul class="area-chips">
+          {page.neighborhoods.map((name) => <li>{name}</li>)}
+        </ul>
+        <p>Not sure if we reach your street? Include your cross streets when you request a quote and we’ll confirm.</p>
+      </aside>
+    </div>
+  </section>
+
   <section class="location-services">
     <div class="shell">
       <div class="section-heading reveal">
         <div>
-          <h2 class="section-title">{page.focusTitle}</h2>
+          <h2 class="section-title">{page.jobsTitle}</h2>
         </div>
-        <p>{page.focusDescription}</p>
+        <p>Illustrative examples of how we can help {page.city} homes—not individual customer case studies. We confirm the cleaning details and quote for each home.</p>
       </div>
 
-      <div class="focus-grid">
-        {page.focusItems.map((item, index) => (
-          <article class:list={['focus-card', { featured: index === 1 }, 'reveal']}>
-            <h3>{item.title}</h3>
-            <p>{item.copy}</p>
+      <div class="job-grid">
+        {page.jobs.map((job, index) => (
+          <article class:list={['job-card', { featured: index === 1 }, 'reveal']}>
+            <a class="job-service" href={services[job.service].href}>{services[job.service].label}</a>
+            <h3>{job.title}</h3>
+            <dl>
+              <div>
+                <dt>The home</dt>
+                <dd>{job.home}</dd>
+              </div>
+              <div>
+                <dt>What’s needed</dt>
+                <dd>{job.need}</dd>
+              </div>
+              <div>
+                <dt>How we handle it</dt>
+                <dd>{job.visit}</dd>
+              </div>
+            </dl>
           </article>
         ))}
       </div>
 
       <div class="service-links reveal">
-        <a href="/recurring-cleaning-concord-ca/">Recurring Cleaning <span>→</span></a>
-        <a href="/deep-cleaning-concord-ca/">Deep Cleaning <span>→</span></a>
-        <a href="/move-in-move-out-cleaning-concord-ca/">Move-In &amp; Move-Out Cleaning <span>→</span></a>
-        <a href="/post-construction-cleaning-concord-ca/">Post-Construction Cleaning <span>→</span></a>
+        {Object.entries(services).map(([key, service]) => (
+          <a href={service.href} class:list={{ 'is-featured': jobServices.includes(key as ServiceKey) }}>
+            {service.label} <span aria-hidden="true">→</span>
+          </a>
+        ))}
       </div>
     </div>
   </section>
 
   <section class="routine">
     <div class="shell routine-grid">
-      <!-- Photo slot: replace with an owner-supplied photo from this city. -->
-      <div class="routine-visual reveal" aria-hidden="true"></div>
+      <!-- Photo slot: set routinePhoto in the city page (a key from src/data/photos.ts). -->
+      {page.routinePhoto ? (
+        <div class="routine-visual has-photo reveal">
+          <Photo name={page.routinePhoto} sizes="(max-width: 991px) calc(100vw - 32px), 500px" />
+        </div>
+      ) : (
+        <div class="routine-visual reveal" aria-hidden="true"></div>
+      )}
 
       <div class="routine-copy reveal">
         <h2 class="section-title">{page.routineTitle}</h2>
@@ -162,8 +269,18 @@ const localSchema = {
         <h2 class="section-title">Nearby Service Areas</h2>
       </div>
       <div>
-        <p>{page.nearby.join(' · ')}</p>
-        <a href="/service-areas/">View all service areas <span aria-hidden="true">→</span></a>
+        <ul class="nearby-links">
+          {nearby.map((area) => (
+            <li>
+              {area.href ? (
+                <a href={area.href}>House cleaning in {area.name} <span aria-hidden="true">→</span></a>
+              ) : (
+                <a class="ask-link" href="/contact/">{area.name}: ask about availability <span aria-hidden="true">→</span></a>
+              )}
+            </li>
+          ))}
+        </ul>
+        <a class="all-areas" href="/service-areas/">View all service areas <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -202,6 +319,33 @@ const localSchema = {
     margin-top: 34px;
   }
 
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 26px;
+    padding: 0;
+    color: var(--muted);
+    font-size: 0.86rem;
+    font-weight: 650;
+    list-style: none;
+  }
+
+  .breadcrumb li + li::before {
+    content: '/';
+    margin-right: 6px;
+    color: #9aabb6;
+  }
+
+  .breadcrumb a {
+    color: var(--navy);
+    text-decoration: none;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
   .location-visual {
     position: relative;
     display: flex;
@@ -222,6 +366,11 @@ const localSchema = {
     font-weight: 800;
     letter-spacing: 0.13em;
     text-transform: uppercase;
+  }
+
+  .routine-visual.has-photo {
+    position: relative;
+    overflow: hidden;
   }
 
   .location-visual > strong {
@@ -256,11 +405,70 @@ const localSchema = {
   }
 
   .location-intro,
+  .location-local,
   .location-services,
   .routine,
   .location-faq,
   .nearby {
     padding: 112px 0;
+  }
+
+  .location-local {
+    padding-top: 0;
+  }
+
+  .local-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
+    gap: 100px;
+    align-items: start;
+  }
+
+  .local-copy p {
+    margin: 26px 0 0;
+    color: var(--muted);
+    font-size: 1.08rem;
+    line-height: 1.75;
+  }
+
+  .coverage-card {
+    padding: 36px;
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    background: var(--pale);
+  }
+
+  .coverage-card h3 {
+    margin: 0 0 22px;
+    color: var(--navy);
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+  }
+
+  .area-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .area-chips li {
+    padding: 9px 15px;
+    border: 1px solid #c8dce3;
+    border-radius: 999px;
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.85);
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  .coverage-card p {
+    margin: 24px 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
   }
 
   .intro-grid,
@@ -286,21 +494,21 @@ const localSchema = {
     background: #f4f9fa;
   }
 
-  .focus-grid {
+  .job-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 22px;
+    align-items: start;
   }
 
-  .focus-card {
-    min-height: 390px;
+  .job-card {
     padding: 34px;
     border: 1px solid var(--line);
     border-radius: 26px;
     background: var(--paper);
   }
 
-  .focus-card.featured {
+  .job-card.featured {
     color: white;
     border-color: var(--navy);
     background: var(--navy);
@@ -308,28 +516,58 @@ const localSchema = {
     transform: translateY(-12px);
   }
 
-  .focus-card > span {
-    color: var(--blue);
-    font-size: 0.75rem;
+  .job-service {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 999px;
+    color: var(--navy);
+    background: var(--pale);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .job-card.featured .job-service {
+    color: var(--navy);
+    background: white;
+  }
+
+  .job-card h3 {
+    margin: 26px 0 22px;
+    font-size: 1.5rem;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  .job-card dl {
+    display: grid;
+    gap: 18px;
+    margin: 0;
+  }
+
+  .job-card dt {
+    margin-bottom: 6px;
+    color: #2f6f88;
+    font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
 
-  .focus-card h3 {
-    margin: 84px 0 20px;
-    font-size: 1.8rem;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-  }
-
-  .focus-card p {
+  .job-card dd {
     margin: 0;
     color: var(--muted);
-    line-height: 1.7;
+    line-height: 1.65;
   }
 
-  .focus-card.featured p {
-    color: rgba(255, 255, 255, 0.74);
+  .job-card.featured dt {
+    color: #8cc9dc;
+  }
+
+  .job-card.featured dd {
+    color: rgba(255, 255, 255, 0.82);
   }
 
   .service-links {
@@ -351,6 +589,11 @@ const localSchema = {
     font-size: 0.86rem;
     font-weight: 750;
     text-decoration: none;
+  }
+
+  .service-links a.is-featured {
+    border-color: #b9d6e0;
+    background: white;
   }
 
   .routine {
@@ -478,11 +721,40 @@ const localSchema = {
     background: var(--pale);
   }
 
-  .nearby-grid > div:last-child > p {
+  .nearby-links {
+    display: grid;
+    gap: 10px;
     margin: 0 0 28px;
+    padding: 0;
+    list-style: none;
   }
 
-  .nearby-grid a {
+  .nearby-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    border: 1px solid #c8dce3;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.7);
+    font-weight: 700;
+  }
+
+  .nearby-links a {
+    color: var(--navy);
+    text-decoration: none;
+  }
+
+  .nearby-links a:hover {
+    background: white;
+  }
+
+  .nearby-links a.ask-link {
+    color: var(--muted);
+  }
+
+  .all-areas {
     color: var(--navy);
     font-weight: 750;
     text-decoration: none;
@@ -532,6 +804,7 @@ const localSchema = {
   @media (max-width: 991px) {
     .location-hero-grid,
     .intro-grid,
+    .local-grid,
     .routine-grid,
     .faq-grid,
     .nearby-grid,
@@ -540,6 +813,7 @@ const localSchema = {
     }
 
     .location-hero-grid,
+    .local-grid,
     .routine-grid,
     .faq-grid {
       gap: 56px;
@@ -549,20 +823,12 @@ const localSchema = {
       min-height: 560px;
     }
 
-    .focus-grid {
+    .job-grid {
       grid-template-columns: 1fr;
     }
 
-    .focus-card {
-      min-height: auto;
-    }
-
-    .focus-card.featured {
+    .job-card.featured {
       transform: none;
-    }
-
-    .focus-card h3 {
-      margin-top: 48px;
     }
 
     .service-links {
@@ -595,6 +861,7 @@ const localSchema = {
     }
 
     .location-intro,
+    .location-local,
     .location-services,
     .routine,
     .location-faq,
@@ -603,7 +870,12 @@ const localSchema = {
       padding: 78px 0;
     }
 
-    .focus-card {
+    .location-local {
+      padding-top: 0;
+    }
+
+    .job-card,
+    .coverage-card {
       padding: 28px;
       border-radius: 22px;
     }

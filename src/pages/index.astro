@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ScrollStory from '../components/ScrollStory.astro';
+import Photo from '../components/Photo.astro';
 import HeroGlassActions from '../components/liquid-glass/HeroGlassActions';
 import GlassAction from '../components/liquid-glass/GlassAction';
 import AreaGlassLink from '../components/liquid-glass/AreaGlassLink';
@@ -59,8 +60,9 @@ const faqs = [
       </div>
 
       <div class="hero-visual reveal">
-        <!-- Photo slot: replace with an owner-supplied kitchen photo (add alt text then). -->
-        <div class="hero-photo" aria-hidden="true"></div>
+        <div class="hero-photo">
+          <Photo name="microwave-cleaning" eager />
+        </div>
         <div class="hero-note sc-frosted-note">
           <span>Care for your home</span>
           <strong>Care in the details. Calm in the result.</strong>
@@ -94,16 +96,31 @@ const faqs = [
 
       <div class="results-grid">
         <article class="result-card result-card-large reveal">
-          <h3>Kitchen detailing</h3>
-          <p>Attention to counters, stovetops, sinks, and everyday buildup.</p>
+          <div class="result-media">
+            <Photo name="clean-gas-cooktop" sizes="(max-width: 991px) calc(100vw - 32px), 640px" />
+          </div>
+          <div class="result-copy">
+            <h3>Kitchen detailing</h3>
+            <p>Attention to counters, stovetops, sinks, and everyday buildup.</p>
+          </div>
         </article>
         <article class="result-card reveal">
-          <h3>Bathroom cleaning</h3>
-          <p>Focused care for sinks, showers, toilets, mirrors, and floors.</p>
+          <div class="result-media">
+            <Photo name="clean-walk-in-shower" sizes="(max-width: 991px) calc(100vw - 32px), 640px" />
+          </div>
+          <div class="result-copy">
+            <h3>Bathroom cleaning</h3>
+            <p>Focused care for sinks, showers, toilets, mirrors, and floors.</p>
+          </div>
         </article>
         <article class="result-card reveal">
-          <h3>Finishing details</h3>
-          <p>Dust, edges, and high-touch areas, with detailed requests agreed before your visit.</p>
+          <div class="result-media">
+            <Photo name="clean-range-hood" sizes="(max-width: 991px) calc(100vw - 32px), 640px" />
+          </div>
+          <div class="result-copy">
+            <h3>Finishing details</h3>
+            <p>Dust, edges, and high-touch areas, with detailed requests agreed before your visit.</p>
+          </div>
         </article>
       </div>
     </div>
@@ -269,6 +286,7 @@ const faqs = [
   }
 
   .hero-photo {
+    position: relative;
     display: flex;
     min-height: 650px;
     flex-direction: column;
@@ -371,18 +389,28 @@ const faqs = [
 
   .result-card {
     display: flex;
-    min-height: 360px;
+    min-height: 460px;
     flex-direction: column;
-    justify-content: flex-end;
-    padding: 34px;
+    overflow: hidden;
+    border: 1px solid var(--line);
     border-radius: 28px;
-    background: linear-gradient(145deg, #dceff4, #a9d3df);
+    background: white;
   }
 
   .result-card-large {
     grid-row: span 2;
-    min-height: 742px;
-    background: linear-gradient(160deg, #eaf6f8, #89becd);
+    min-height: 942px;
+  }
+
+  .result-media {
+    position: relative;
+    flex: 1;
+    min-height: 220px;
+    background: linear-gradient(145deg, #dceff4, #a9d3df);
+  }
+
+  .result-copy {
+    padding: 28px 32px 32px;
   }
 
   .result-card span {
@@ -699,7 +727,7 @@ const faqs = [
     .result-card,
     .result-card-large {
       grid-row: auto;
-      min-height: 430px;
+      min-height: 480px;
     }
 
     .review-card {

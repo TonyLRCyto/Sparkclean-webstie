@@ -1,67 +1,94 @@
 ---
 import LocationPage from '../../components/LocationPage.astro';
+import { faqHome } from '../../data/site';
 
 const page = {
   city: 'Concord',
   metaTitle: 'House Cleaning in Concord, CA | Sparkclean',
   metaDescription:
-    'Sparkclean provides recurring, deep, move-in, move-out, and post-remodel house cleaning in Concord, CA. Request a cleaning quote for your home.',
+    'Concord-based house cleaning since 2021. Recurring, deep, move-out, and post-construction cleaning from Clayton Valley to Sun Terrace. Request a quote.',
   heroTitle: 'House Cleaning in Concord, CA',
   heroLead:
-    'Based in Concord, we help local households keep up with regular cleaning, tackle a deeper clean, and prepare homes for a move or the end of a remodel.',
-  introEyebrow: 'Concord-based residential care',
-  introTitle: 'Local Cleaning for Your Everyday Spaces',
+    'Concord is our home base. Since 2021 we’ve cleaned houses, condos, and apartments across the city, from regular upkeep to the last clean before a move.',
+  heroNote: 'Our home base since 2021',
+  heroPhoto: 'shower-glass-cleaning' as const,
+  introTitle: 'A Local Team That Knows Concord Homes',
   introParagraphs: [
-    'From kitchen surfaces to bedroom floors, we focus on the areas that make the biggest difference to your day. Tell us what needs attention so we can plan the visit around your home.',
-    'Choose recurring upkeep, a one-time deep clean, moving cleaning, or final cleaning after residential remodeling.',
+    'Sparkclean started in Concord in 2021, and it’s still where we’re based. Being close by makes it easier to fit in a regular visit, a one-time deep clean, or a cleaning right before you hand back the keys.',
+    'Tell us about your home and what you want done. We quote every home on its size, its current condition, and the kind of cleaning you need.',
   ],
-  focusTitle: 'Cleaning Services in Concord',
-  focusDescription:
-    'Compare the options below, then explore a service to see what it typically includes.',
-  focusItems: [
+  localTitle: 'Homes We Clean in Concord',
+  localParagraphs: [
+    'Concord is the largest city in Contra Costa County, and its homes cover a lot of ground: single-story ranch houses from the 1950s and ’60s, newer two-story homes toward Clayton, and apartments and condos near downtown, Monument Boulevard, and the two BART stations.',
+    'Each one needs a slightly different plan. Ranch homes with sliding doors and long hallways collect dust along tracks, baseboards, and sills, especially in Concord’s hot, dry summers. Apartments are smaller but often need a complete clean between tenants. We plan each visit around the home in front of us.',
+  ],
+  neighborhoods: [
+    'Downtown & Todos Santos Plaza',
+    'Clayton Valley',
+    'Crystyl Ranch',
+    'Dana Estates',
+    'Holbrook Heights',
+    'Sun Terrace',
+    'North Concord',
+    'Ygnacio Valley',
+    'Monument Corridor',
+  ],
+  jobsTitle: 'Example Jobs in Concord',
+  jobs: [
     {
-      title: 'Recurring Cleaning',
-      copy: 'Scheduled care for kitchens, bathrooms, floors, and everyday living spaces—so cleaning does not keep piling up.',
+      service: 'recurring' as const,
+      title: 'Every-two-weeks upkeep for a family home',
+      home: 'A single-story ranch home in Clayton Valley with kids and a dog.',
+      need: 'Kitchen, bathrooms, and floors kept under control, cleaned while the family is at work and school.',
+      visit: 'A regular visit every two weeks. We bring our own supplies, work around the dog, and spend the most time on the rooms that get the most use.',
     },
     {
-      title: 'Deep Cleaning',
-      copy: 'Extra attention to buildup, fixtures, edges, and the areas regular upkeep can miss.',
+      service: 'move' as const,
+      title: 'Move-out clean of a rented apartment',
+      home: 'A two-bedroom apartment near downtown Concord, emptied and ready to hand back.',
+      need: 'A thorough clean before the final walkthrough, with the inside of the kitchen cabinets and appliances added.',
+      visit: 'An empty-home clean of the kitchen, bathrooms, closets, and floors, scheduled before the walkthrough date.',
     },
     {
-      title: 'Moving & Post-Remodel Cleaning',
-      copy: 'Cleaning before or after a move, or once remodeling is finished, to help get the home ready for use.',
+      service: 'post-construction' as const,
+      title: 'Final clean after a kitchen remodel',
+      home: 'A 1960s home near Dana Estates with a newly finished kitchen.',
+      need: 'Fine construction dust cleared from the new cabinets, counters, and floors, and from the rooms around the kitchen.',
+      visit: 'Once the contractor has removed tools and debris, we clean the remodeled space and the nearby rooms where dust settled.',
     },
   ],
   routineTitle: 'How to Book Your Concord Cleaning',
   routineCopy:
-    'Share your home size, preferred service, and timing. We’ll confirm availability and agree on the cleaning details.',
+    'Tell us about your home and when you’d like us there. We’ll confirm availability and what the cleaning includes before we schedule it.',
   routineItems: [
-    'Share your Concord address area, approximate home size, and preferred timing.',
-    'Choose recurring, deep, moving, or residential post-construction cleaning.',
-    'Identify the rooms, surfaces, and detailed requests that matter most.',
+    'Share your neighborhood or cross streets, your home’s size, and the service you want.',
+    'Tell us about pets, parking, and how we’ll get in if you won’t be home.',
+    'Get your quote, then pick a day or a weekly, every-two-weeks, or every-four-weeks schedule.',
   ],
+  routinePhoto: 'clean-gas-range' as const,
   faqTitle: 'Concord Cleaning FAQs',
   faqs: [
     {
-      question: 'What residential cleaning services are available in Concord?',
+      question: 'Is Sparkclean based in Concord?',
       answer:
-        'Sparkclean offers recurring cleaning, deep cleaning, move-in and move-out cleaning, and residential post-construction cleaning. The exact scope is confirmed for each home before scheduling.',
+        'Yes. Sparkclean was founded in Concord in 2021 and is still based here. We clean in every part of the city, as well as nearby Pleasant Hill, Martinez, and Walnut Creek.',
     },
     {
-      question: 'Can I request ongoing cleaning for my Concord home?',
+      question: 'How often can you clean my Concord home?',
       answer:
-        'Yes. Choose weekly, every two weeks, or every four weeks. We’ll confirm the schedule based on your home, the rooms you want maintained, and current availability.',
+        'Weekly, every two weeks, or every four weeks. Our team is in Concord at least every two weeks, and often more, so regular visits are easy to schedule.',
     },
     {
-      question: 'Does Sparkclean clean homes after remodeling?',
+      question: 'Can you clean my apartment before I move out?',
       answer:
-        'Yes. Residential post-construction cleaning is available after remodeling work is finished and contractors have removed tools, materials, and large debris.',
+        'Yes. Move-out cleaning works best once your things are out. Tell us your move-out date and when the final walkthrough is, and we’ll schedule the clean before it. Ask for cabinet or appliance interiors if you need them.',
     },
     {
-      question: 'What should I include in my quote request?',
+      question: 'Do you clean after a remodel?',
       answer:
-        'Include your Concord location, approximate home size, requested service, preferred timing, current condition, and any priorities such as appliance or cabinet interiors.',
+        'Yes. Post-construction cleaning is available once the work is finished and the contractor has removed tools, materials, and large debris. We clear the fine dust left on surfaces, fixtures, and floors.',
     },
+    faqHome,
   ],
   nearby: ['Pleasant Hill', 'Martinez', 'Walnut Creek', 'Lafayette'],
 };
